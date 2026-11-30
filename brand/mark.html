@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><title>specie marks</title>
+<!doctype html><html><head><meta charset="utf-8"><title>mintage marks</title>
 <!-- ?mode=avatar (1000) | banner (1500x500) | og (1200x630) | fav (64). Art: Encyclopédie, Monnoyage pl. 18 fig. 6 (the Spanish 8-reales dollar, 1777) and pl. 15 (the press). CC0 -->
 <style>
 @font-face{font-family:IS;src:url(InstrumentSerif-400.woff2)}
@@ -23,14 +23,14 @@ if (m === 'avatar') { coin(500, 500, 430) }
 if (m === 'fav') { add('word', { left: '50%', top: '50%', transform: 'translate(-50%,-56%)', fontSize: '64px' }, 's') }
 if (m === 'banner') {
   add('press', { right: '0', top: '0', width: '760px', height: '500px', backgroundPosition: 'center 40%' })
-  add('word', { left: '80px', top: '120px', fontSize: '190px' }, 'specie')
+  add('word', { left: '80px', top: '120px', fontSize: '190px' }, 'mintage')
   add('line', { left: '84px', top: '330px', fontSize: '46px' }, 'They print. It burns.')
 }
 if (m === 'og') {
   add('press', { right: '0', top: '0', width: '600px', height: '630px', backgroundPosition: 'center 45%' })
-  add('word', { left: '70px', top: '170px', fontSize: '170px' }, 'specie')
+  add('word', { left: '70px', top: '170px', fontSize: '170px' }, 'mintage')
   add('line', { left: '74px', top: '360px', fontSize: '44px' }, 'They print. It burns.')
-  add('line', { left: '76px', top: '500px', width: '440px', fontSize: '21px', lineHeight: '1.35', fontFamily: 'Inter,Arial', color: '#6e675a' }, 'Coins priced in $SPECIE, bought back and burned every minute.')
+  add('line', { left: '76px', top: '500px', width: '440px', fontSize: '21px', lineHeight: '1.35', fontFamily: 'Inter,Arial', color: '#6e675a' }, 'Coins priced in $MINTAGE, bought back and burned every minute.')
 }
 add('grain', {})
 document.fonts.ready.then(() => (window.READY = true))

@@ -1,14 +1,14 @@
-// specie keeper. Every round (60 s):
-//   1. claims the fees every paired coin owes the keeper (in $SPECIE: the keeper is the fee claimer of every coin launched on the site)
-//   2. claims $SPECIE's own creator fees (SOL) when the keeper launched $SPECIE and there is at least MIN_SOL; keeps 20 % for gas and
-//      buys $SPECIE with the other 80 %
-//   3. burns half of the $SPECIE that came in this round
+// mintage keeper. Every round (60 s):
+//   1. claims the fees every paired coin owes the keeper (in $MINTAGE: the keeper is the fee claimer of every coin launched on the site)
+//   2. claims $MINTAGE's own creator fees (SOL) when the keeper launched $MINTAGE and there is at least MIN_SOL; keeps 20 % for gas and
+//      buys $MINTAGE with the other 80 %
+//   3. burns half of the $MINTAGE that came in this round
 //   4. spends everything else it holds (the pot) buying the paired coins that traded since the last round, each by its share of the
 //      round's volume (read from the fees it paid), and burns every coin it bought. No paired coin traded: the pot waits.
-// The keeper never sells $SPECIE. Everything it does is a plain on-chain transaction from its own wallet.
+// The keeper never sells $MINTAGE. Everything it does is a plain on-chain transaction from its own wallet.
 //
 //   node keeper.mjs [--once] [--dry]
-//   env: KEEPER_KEY = path to the keeper's secret key (JSON array), ROOT = $SPECIE's mint, ROOT_POOL = its Meteora pool (optional,
+//   env: KEEPER_KEY = path to the keeper's secret key (JSON array), ROOT = $MINTAGE's mint, ROOT_POOL = its Meteora pool (optional,
 //        found on chain), RPC (default publicnode), DISC_RPC (an RPC that allows getProgramAccounts, default mainnet-beta),
 //        MIN_SOL (default 0.05), EVERY (seconds, default 60)
 import fs from 'node:fs'
@@ -19,7 +19,7 @@ import BN from 'bn.js'
 
 const arg = (f) => process.argv.includes(f), DRY = arg('--dry'), ONCE = arg('--once') || DRY
 const RPC = process.env.RPC || 'https://solana-rpc.publicnode.com', EVERY = +(process.env.EVERY || 60), MIN_SOL = +(process.env.MIN_SOL || 0.05)
-const ROOT = new PublicKey(process.env.ROOT || die('set ROOT (the $SPECIE mint)')), JUP = 'https://lite-api.jup.ag/swap/v1', SLIP = 300
+const ROOT = new PublicKey(process.env.ROOT || die('set ROOT (the $MINTAGE mint)')), JUP = 'https://lite-api.jup.ag/swap/v1', SLIP = 300
 const WSOL = 'So11111111111111111111111111111111111111112', STATE = new URL('./state.json', import.meta.url), LOG = new URL('./receipts.jsonl', import.meta.url)
 const keeper = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(process.env.KEEPER_KEY || die('set KEEPER_KEY'), 'utf8'))))
 // --dry with SIM_AS=<address>: simulate the round as that (funded) wallet, without its key. Nothing can be sent in a dry run
@@ -96,7 +96,7 @@ async function discover(S) {
 async function round(S) {
   S.rounds++; await discover(S)
   const rootProg = await progOf(ROOT), rootDec = await decOf(ROOT), before = await balanceOf(ROOT, rootProg)
-  if (!(await c.getAccountInfo(ata(ROOT, rootProg)))) await send(new Transaction().add(createAssociatedTokenAccountIdempotentInstruction(ME, ata(ROOT, rootProg), ME, ROOT, rootProg)), 'open the $SPECIE account')
+  if (!(await c.getAccountInfo(ata(ROOT, rootProg)))) await send(new Transaction().add(createAssociatedTokenAccountIdempotentInstruction(ME, ata(ROOT, rootProg), ME, ROOT, rootProg)), 'open the $MINTAGE account')
 
   // 1. fees owed by the paired coins (the keeper is their fee claimer), each pool's share of the round = its fee / its fee rate
   const traded = []
@@ -110,33 +110,33 @@ async function round(S) {
     traded.push({ pool, info, st, weight: Number(owed) / rate })
   }
 
-  // 2. $SPECIE's own fees, in SOL: 20 % stays for gas, 80 % buys $SPECIE
+  // 2. $MINTAGE's own fees, in SOL: 20 % stays for gas, 80 % buys $MINTAGE
   if (S.rootPool) try {
     const st = await poolState(S.rootPool)
     if (st && st.p.creator.toBase58() === ME.toBase58()) {
       const owed = Number(big(st.p.creatorQuoteFee)) / 1e9
       if (owed >= MIN_SOL) {
         const max = new BN('18446744073709551615'), solBefore = await c.getBalance(ME)
-        await send(await dbc.creator.claimCreatorTradingFee({ creator: ME, payer: ME, pool: new PublicKey(S.rootPool), maxBaseAmount: max, maxQuoteAmount: max }), `claim $SPECIE's own fees (${owed.toFixed(4)} SOL)`)
+        await send(await dbc.creator.claimCreatorTradingFee({ creator: ME, payer: ME, pool: new PublicKey(S.rootPool), maxBaseAmount: max, maxQuoteAmount: max }), `claim $MINTAGE's own fees (${owed.toFixed(4)} SOL)`)
         const got = DRY ? Math.floor(owed * 1e9) : Math.max(0, (await c.getBalance(ME)) - solBefore), spend = BigInt(Math.floor(got * 0.8))
-        if (spend > 0n) await send(await buyTx(S.rootPool, st, WSOL, spend), `buy $SPECIE with ${(Number(spend) / 1e9).toFixed(4)} SOL`)
+        if (spend > 0n) await send(await buyTx(S.rootPool, st, WSOL, spend), `buy $MINTAGE with ${(Number(spend) / 1e9).toFixed(4)} SOL`)
       }
     }
   } catch (e) { say('own fees skipped:', e.message) }
 
   // 3. half of what came in this round is burned
   const after = await balanceOf(ROOT, rootProg), came = after > before ? after - before : 0n, burn = came / 2n
-  if (burn > 0n) { const sig = await send(burnTx(ROOT, rootProg, burn, rootDec), `burn ${(Number(burn) / 10 ** rootDec).toLocaleString()} $SPECIE`); if (sig) { S.burned.root = (big(S.burned.root) + burn).toString(); receipt({ kind: 'burn-root', amount: burn.toString(), sig }) } }
+  if (burn > 0n) { const sig = await send(burnTx(ROOT, rootProg, burn, rootDec), `burn ${(Number(burn) / 10 ** rootDec).toLocaleString()} $MINTAGE`); if (sig) { S.burned.root = (big(S.burned.root) + burn).toString(); receipt({ kind: 'burn-root', amount: burn.toString(), sig }) } }
 
   // 4. the pot buys the coins that traded, by volume share, and burns them. Nothing traded: the pot waits
   const pot = await balanceOf(ROOT, rootProg), total = traded.reduce((n, x) => n + x.weight, 0)
-  if (!traded.length || pot <= 0n) { say(`round ${S.rounds}: ${traded.length ? '' : 'no paired coin traded, '}pot ${(Number(pot) / 10 ** rootDec).toLocaleString()} $SPECIE waits`); return }
+  if (!traded.length || pot <= 0n) { say(`round ${S.rounds}: ${traded.length ? '' : 'no paired coin traded, '}pot ${(Number(pot) / 10 ** rootDec).toLocaleString()} $MINTAGE waits`); return }
   for (const x of traded) {
     const amt = BigInt(Math.floor(Number(pot) * (x.weight / total))); if (amt <= 0n) continue
     try {
       const prog = await progOf(x.info.mint), dec = await decOf(x.info.mint), b0 = await balanceOf(x.info.mint, prog)
       const st = await poolState(x.pool)
-      const sig = await send(await buyTx(x.pool, st, ROOT.toBase58(), amt), `buy $${x.info.symbol} with ${(Number(amt) / 10 ** rootDec).toLocaleString()} $SPECIE`)
+      const sig = await send(await buyTx(x.pool, st, ROOT.toBase58(), amt), `buy $${x.info.symbol} with ${(Number(amt) / 10 ** rootDec).toLocaleString()} $MINTAGE`)
       const got = (await balanceOf(x.info.mint, prog)) - b0
       if (got > 0n) { const bs = await send(burnTx(x.info.mint, prog, got, dec), `burn ${(Number(got) / 10 ** dec).toLocaleString()} $${x.info.symbol}`); if (bs) { x.info.burned = (big(x.info.burned) + got).toString(); receipt({ kind: 'burn-pair', mint: x.info.mint, symbol: x.info.symbol, spent: amt.toString(), amount: got.toString(), buy: sig, sig: bs }) } }
     } catch (e) { say(`  $${x.info.symbol} skipped:`, e.message) }
@@ -151,7 +151,7 @@ if (DRY && process.env.TEST) {
   if (process.env.PAIR_POOL && bal > 0n) { const st = await poolState(process.env.PAIR_POOL); await send(await buyTx(process.env.PAIR_POOL, st, ROOT.toBase58(), bal / 10n), 'buy a paired coin with the root') }
   process.exit(0)
 }
-say(`specie keeper ${ME.toBase58()} · root ${ROOT.toBase58()} · ${DRY ? 'dry run' : 'live'} · every ${EVERY}s`)
+say(`mintage keeper ${ME.toBase58()} · root ${ROOT.toBase58()} · ${DRY ? 'dry run' : 'live'} · every ${EVERY}s`)
 for (;;) {
   const S = load()
   try { await round(S) } catch (e) { say('round failed:', e.message) }

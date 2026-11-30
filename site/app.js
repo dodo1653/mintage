@@ -1,8 +1,8 @@
-// specie: money that only burns. Coins launch on Meteora (Dynamic Bonding Curve) priced in $SPECIE, straight from Phantom
-// (window.PairLaunch, assets/pairpad.js). Fees are taken in $SPECIE: after Meteora's fifth, half goes to the creator and half to the
-// keeper (keeper/keeper.mjs), which burns $SPECIE and buys back and burns the coins that traded. Every number here is read from the chain.
+// mintage: money that only burns. Coins launch on Meteora (Dynamic Bonding Curve) priced in $MINTAGE, straight from Phantom
+// (window.PairLaunch, assets/pairpad.js). Fees are taken in $MINTAGE: after Meteora's fifth, half goes to the creator and half to the
+// keeper (keeper/keeper.mjs), which burns $MINTAGE and buys back and burns the coins that traded. Every number here is read from the chain.
 ;(() => {
-  const $ = (id) => document.getElementById(id), C = window.SPECIE || {}, A = window.PairLaunch
+  const $ = (id) => document.getElementById(id), C = window.MINTAGE || {}, A = window.PairLaunch
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
   const short = (a) => (a ? a.slice(0, 4) + '…' + a.slice(-4) : '')
   const toast = (t) => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 1900) }
@@ -18,7 +18,7 @@
   if (C.x) { $('xl').href = C.x; $('xl').hidden = false }
   if (C.ca) { $('ca').hidden = false; $('caT').textContent = C.ca; $('ca').onclick = () => copy(C.ca, 'CA') }
 
-  // ------------------------------------------------------------ $SPECIE on chain: live yet, price, what it has burned
+  // ------------------------------------------------------------ $MINTAGE on chain: live yet, price, what it has burned
   const R = { live: false, price: null, coins: [], lastRound: 0 }
   async function readRoot() {
     if (!C.ca) { gate(); return }
@@ -26,7 +26,7 @@
     try { const j = await (await fetch('https://api.jup.ag/price/v3?ids=' + C.ca)).json(); R.price = +j?.[C.ca]?.usdPrice || null } catch {}
     gate(); summary(); readCoins(); readRounds()
   }
-  function gate() { $('gate').hidden = R.live; if (!owner) $('go').textContent = R.live ? 'Connect Phantom' : 'Opens when $SPECIE is live'; $('go').disabled = !R.live }
+  function gate() { $('gate').hidden = R.live; if (!owner) $('go').textContent = R.live ? 'Connect Phantom' : 'Opens when $MINTAGE is live'; $('go').disabled = !R.live }
   // the paired coins: every config whose fee claimer is the keeper, read from the chain
   async function readCoins() {
     try {
@@ -57,7 +57,7 @@
 
   // ------------------------------------------------------------ the form
   let fee = 1, pic = null
-  const feeNote = () => { const each = (fee * 0.4).toFixed(1); $('feeNote').textContent = `${fee}% of every trade, taken in $SPECIE. Meteora keeps a fifth. ${each}% of volume is yours; ${each}% goes to the keeper, which burns $SPECIE and buys back and burns your coin.` }
+  const feeNote = () => { const each = (fee * 0.4).toFixed(1); $('feeNote').textContent = `${fee}% of every trade, taken in $MINTAGE. Meteora keeps a fifth. ${each}% of volume is yours; ${each}% goes to the keeper, which burns $MINTAGE and buys back and burns your coin.` }
   $('fee').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; fee = +b.dataset.v; $('fee').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); feeNote() }
   feeNote()
   $('file').onchange = async () => {
@@ -73,12 +73,12 @@
   async function connect() { owner = await A.connect(); $('go').textContent = 'Launch on Meteora'; summary(); return owner }
   function summary() {
     const buy = Math.max(0, +$('buy').value || 0), total = +(buy + LAUNCH_SOL).toFixed(4), grad = R.price ? ` (about ${usd(THRESHOLD * R.price)} today)` : ''
-    $('sum').innerHTML = `You pay about <b>${total} SOL</b> from ${owner ? 'Phantom <b>' + short(owner) + '</b>' : 'Phantom'} · ${buy > 0 ? 'dev buy ' + buy + ' SOL, turned into $SPECIE first, + ' : ''}≈ ${LAUNCH_SOL} SOL to launch<br>graduates when <b>${num(THRESHOLD)} $SPECIE</b> is in its curve${grad}`
+    $('sum').innerHTML = `You pay about <b>${total} SOL</b> from ${owner ? 'Phantom <b>' + short(owner) + '</b>' : 'Phantom'} · ${buy > 0 ? 'dev buy ' + buy + ' SOL, turned into $MINTAGE first, + ' : ''}≈ ${LAUNCH_SOL} SOL to launch<br>graduates when <b>${num(THRESHOLD)} $MINTAGE</b> is in its curve${grad}`
   }
   $('buy').addEventListener('input', summary)
 
   // ------------------------------------------------------------ the launch
-  const KEY = 'specie-coins'
+  const KEY = 'mintage-coins'
   const list = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]') } catch { return [] } }
   const save = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)) } catch {} }
   const upsert = (c) => { const l = list(), i = l.findIndex((x) => x.mint === c.mint); if (i >= 0) l[i] = { ...l[i], ...c }; else l.unshift(c); save(l); count() }
@@ -99,7 +99,7 @@
     const nice = (t) => {
       if (/approve your buy/.test(t)) { steps('pic', 'ok'); cur = 'quote'; steps('quote', 'run') }
       if (/building the launch/.test(t)) { if (cur !== 'quote') steps('pic', 'ok'); steps('quote', 'ok'); cur = 'launch'; steps('launch', 'run') }
-      say((t.charAt(0).toUpperCase() + t.slice(1)).replace('the root coin', '$SPECIE'))
+      say((t.charAt(0).toUpperCase() + t.slice(1)).replace('the root coin', '$MINTAGE'))
     }
     try {
       steps('pic', 'run')
@@ -108,12 +108,12 @@
       $('done').hidden = false
       $('done').innerHTML = `<h3>$${esc(symbol)} is minted.</h3><code>${esc(r.mint)}</code>
         <div class="row"><a href="https://jup.ag/tokens/${esc(r.mint)}" target="_blank" rel="noopener">Trade on Jupiter ↗</a><a href="https://solscan.io/token/${esc(r.mint)}" target="_blank" rel="noopener">Solscan ↗</a><button id="cpCa">Copy CA</button><button id="toMine">Your coins</button></div>
-        <div class="key"><b>Priced in $SPECIE.</b> Your share of every fee is claimable under Your coins with this wallet. From the next round on, the keeper buys back and burns your coin every minute it trades.</div>`
+        <div class="key"><b>Priced in $MINTAGE.</b> Your share of every fee is claimable under Your coins with this wallet. From the next round on, the keeper buys back and burns your coin every minute it trades.</div>`
       $('cpCa').onclick = () => copy(r.mint, 'CA'); $('toMine').onclick = () => { $('mine').hidden = false; drawMine() }
       readCoins()
     } catch (e) {
-      steps(cur, 'no'); let m = String(e?.message || e); if (/rejected|denied|cancel/i.test(m)) m = 'Cancelled in the wallet.' + (cur === 'launch' && buy > 0 ? ' Your $SPECIE is still in your wallet: press launch again.' : ' Nothing was sent.')
-      say(m.replace(/the root coin/g, '$SPECIE').slice(0, 260), true)
+      steps(cur, 'no'); let m = String(e?.message || e); if (/rejected|denied|cancel/i.test(m)) m = 'Cancelled in the wallet.' + (cur === 'launch' && buy > 0 ? ' Your $MINTAGE is still in your wallet: press launch again.' : ' Nothing was sent.')
+      say(m.replace(/the root coin/g, '$MINTAGE').slice(0, 260), true)
     }
     b.disabled = false
   }
@@ -122,8 +122,8 @@
   async function drawReceipts() {
     const el = $('recList'); el.innerHTML = '<p class="empty">Reading the chain…</p>'
     await readRoot()
-    if (!R.live) { el.innerHTML = '<p class="empty">$SPECIE is not live yet. The keeper\'s first round starts with the first fees.</p>'; return }
-    const burns = [`<div><dt>$SPECIE burned</dt><dd>${num(Math.max(0, R.burned || 0))}</dd></div>`].concat(R.coins.filter((x) => x.burned > 0).map((x) => `<div><dt>${short(x.mint)} bought back and burned</dt><dd>${num(x.burned)}</dd></div>`))
+    if (!R.live) { el.innerHTML = '<p class="empty">$MINTAGE is not live yet. The keeper\'s first round starts with the first fees.</p>'; return }
+    const burns = [`<div><dt>$MINTAGE burned</dt><dd>${num(Math.max(0, R.burned || 0))}</dd></div>`].concat(R.coins.filter((x) => x.burned > 0).map((x) => `<div><dt>${short(x.mint)} bought back and burned</dt><dd>${num(x.burned)}</dd></div>`))
     const rows = (R.sigs || []).map((s) => `<div class="rrow"><span class="t">${s.blockTime ? ago(s.blockTime) : ''}</span><span>keeper round</span><a href="https://solscan.io/tx/${esc(s.signature)}" target="_blank" rel="noopener">${short(s.signature)} ↗</a></div>`).join('')
     $('recSum').innerHTML = `The keeper is <a href="https://solscan.io/account/${esc(C.keeper)}" target="_blank" rel="noopener" style="text-decoration:underline">${short(C.keeper)}</a>. Every line below is one of its transactions.`
     el.innerHTML = `<dl class="burns">${burns.join('')}</dl>` + (rows || '<p class="empty">No rounds yet: the keeper acts once there are fees to claim.</p>')
@@ -139,7 +139,7 @@
     l.forEach(async (c, i) => {
       const w = $('w' + i); try {
         const [f, st] = await Promise.all([A.feesOf(c.pool, c.owner), A.state(c.pool)])
-        w.textContent = `${num(f.sol, 2)} $SPECIE fees · ${st.migrated ? 'graduated' : Math.round(Math.min(1, st.progress) * 100) + '% to graduation'}`
+        w.textContent = `${num(f.sol, 2)} $MINTAGE fees · ${st.migrated ? 'graduated' : Math.round(Math.min(1, st.progress) * 100) + '% to graduation'}`
         el.querySelector(`[data-a=claim][data-i="${i}"]`).disabled = !(f.sol > 0); el.querySelector(`[data-a=grad][data-i="${i}"]`).hidden = !(st.full && !st.migrated)
       } catch { w.textContent = '–' }
     })
