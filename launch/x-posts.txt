@@ -1,76 +1,82 @@
-MINTAGE: X POSTS (2026-11-30). Counted below. Post 2 is the launch post; 3 to 7 reply under it.
+MINTAGE: X POSTS (2026-11-30). Post 1 = the launch post. 2 to 7 = the thread under it, in order. 8 = a later standalone post.
+Same beats as the $USD post (the leak, the enemy, the fix, the exact tech, the lore, the notes), said shorter. No made-up numbers.
 
 === BIO ===
-They print. It burns. Price your coin in $MINTAGE: every trade buys back and burns your coin and $MINTAGE, every 60 seconds.
+They print. It burns. Price your coin in $MINTAGE and its trades buy it back and burn it, every 60 seconds.
 
-=== 1. THE PROBLEM ===
+=== 1. LAUNCH ===
 Every coin in the trenches is priced in SOL or USDC.
 
-When your coin trades, SOL and USDC get the volume. Your coin gets nothing back.
+Every trade on your coin feeds them. Your coin gets nothing back.
 
-And both of them are printed or emitted, forever.
-
-=== 2. LAUNCH ===
-$MINTAGE is live.
-
-A currency for memecoins whose supply only goes down.
-
-Price your coin in $MINTAGE instead of SOL, and the fees from its trades buy back and burn your coin and $MINTAGE. Every 60 seconds.
+$MINTAGE flips it: price your coin in $MINTAGE and its trades buy it back and burn it. Every 60 seconds.
 
 MiNTVBi59ZcWrs1jLoD4DySFfrkTfnquxYkuTX5Wfzi
 
-usemintage.vercel.app
+=== 2. THE LEAK ===
+Follow the money on any coin you hold.
 
-=== 3. WHAT WE SOLVE (reply to 2) ===
-What mintage fixes:
+Every buy goes through SOL first. Every fee lands in a dev wallet or a platform.
 
-Your trades feed SOL and USDC
-→ now they buy back your own coin
+None of it comes back to the coin that made it.
 
-Your coin follows SOL down
-→ now it follows $MINTAGE
+That is the leak. Every coin in the trenches has it.
 
-Your fees vanish into a wallet
-→ half of them burn, on chain, every minute
+=== 3. THE FIX ===
+Priced in SOL:
+your trades feed SOL
+your coin follows SOL down
 
-=== 4. WHAT WE DO (reply to 2) ===
+Priced in $MINTAGE:
+your trades buy back and burn your coin
+your coin follows $MINTAGE, a currency whose supply only goes down
+
+Same launch. Opposite outcome.
+
+=== 4. THE TECH ===
 Every 60 seconds the keeper:
-1. claims the fees every coin priced in $MINTAGE owes it
-2. burns half, in $MINTAGE
-3. buys the coins that traded, by volume
-4. burns every coin it bought
 
-Nothing traded? It waits. It never sells.
+> claims the fees every coin priced in $MINTAGE owes it
+> burns half of it, in $MINTAGE
+> buys back the coins that traded, by volume
+> burns every coin it bought
 
-=== 5. WHY IT GROWS (reply to 2) ===
-Every coin priced in $MINTAGE adds fuel.
+Nothing traded? The pot waits. It never sells.
 
-More coins, more trades, more fees, more burns. And every buy of any of those coins buys $MINTAGE first.
+=== 5. WHY IT COMPOUNDS ===
+Most buyback coins spend their own fees.
+
+$MINTAGE spends the fees of every coin priced in it.
+
+Every new coin is more fuel. Every buy of any of them buys $MINTAGE first.
 
 The more the trenches use it, the less of it there is.
 
-=== 6. FOR DEVS (reply to 2) ===
-Pricing your coin in $MINTAGE costs you nothing.
+=== 6. FOR DEVS ===
+It costs you nothing.
 
 You keep half of every trading fee, claimable any time. The other half buys back and burns your coin.
 
-Launch on Meteora in one panel: usemintage.vercel.app
+Launch on Meteora, priced in $MINTAGE, in one panel:
 
-=== 7. PROOF (reply to 2) ===
-Don't trust us. Check it.
+usemintage.vercel.app
 
-The keeper is one public wallet. Every claim, burn and buyback is a transaction you can open. The burned supply is on chain.
-
-The code is open: github.com/dodo1653/mintage
-
-=== 8. THE LORE ===
+=== 7. THE LORE ===
 They print.
 
-Since 1913 the dollar has lost about 97% of what it buys.
+The dollar has lost about 97% of its buying power since 1913.
 
-Mintage is how many coins were ever struck. Theirs only goes up.
+Mintage is the number of coins ever struck. Theirs only goes up.
 
 Ours only goes down.
+
+=== 8. NOTES (standalone, later) ===
+Notes:
+
+> the keeper is one public wallet: every claim, burn and buyback is a transaction you can open
+> the code is open: github.com/dodo1653/mintage
+> it runs every 60 seconds, around the clock
+> no coin priced in it yet? the pot keeps growing until they come
 
 === 9. ONE LINE ===
 They print. It burns.
