@@ -87,3 +87,4 @@ h1{font:400 clamp(96px,12vw,184px)/.8 var(--serif);color:var(--ink);letter-spaci
 @media (max-width:980px){.intro{grid-template-columns:1fr;grid-template-areas:"plate" "copy" "ledger";gap:26px}.grid{grid-template-columns:1fr}.ledger{grid-template-columns:repeat(2,1fr)}.ledger div:nth-child(3){padding-left:0;border-left:0}.ledger div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media (max-width:620px){.top nav .nl[data-open=how],.top nav .nl[data-open=lore],.top nav .nl[data-open=receipts]{display:none}.ca b{display:none}h1{font-size:96px}.panel{padding:16px}.ledger dd{font-size:28px}}
 .plate.coin{margin:14px 0 4px;display:flex;align-items:center;gap:16px}.plate.coin img{width:120px;height:120px;border:0;border-radius:50%}.plate.coin figcaption{margin:0;max-width:240px}
+@media (max-width:620px){.top nav a.nl[href*="github"]{display:none}}

@@ -1,4 +1,10 @@
-# mintage (working name)
+# mintage
+
+**They print. It burns.**
+
+Site: https://usemintage.vercel.app
+
+$MINTAGE: `MiNTVBi59ZcWrs1jLoD4DySFfrkTfnquxYkuTX5Wfzi`
 
 They print. It burns. Coins priced in $MINTAGE on Meteora; a keeper burns $MINTAGE and buys back and burns the paired coins every 60 s.
 

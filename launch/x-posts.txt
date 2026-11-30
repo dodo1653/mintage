@@ -1,71 +1,76 @@
-MINTAGE: X POSTS (working name; rename in one pass). Counted below. Fill the CA in post 2.
+MINTAGE: X POSTS (2026-11-30). Counted below. Post 2 is the launch post; 3 to 7 reply under it.
 
 === BIO ===
-They print. It burns. The money our coins are priced in, burned every minute with the fees they trade.
+They print. It burns. Price your coin in $MINTAGE: every trade buys back and burns your coin and $MINTAGE, every 60 seconds.
 
-=== 1. THE HOOK ===
-Every coin in the trenches is priced in SOL or a dollar stablecoin.
+=== 1. THE PROBLEM ===
+Every coin in the trenches is priced in SOL or USDC.
 
-Every trade we make flows through them, and they give our coins nothing back.
+When your coin trades, SOL and USDC get the volume. Your coin gets nothing back.
 
-What if the money your coin is priced in bought it back and burned it, every minute?
+And both of them are printed or emitted, forever.
 
 === 2. LAUNCH ===
 $MINTAGE is live.
 
-Pair your coin to $MINTAGE instead of SOL.
+A currency for memecoins whose supply only goes down.
 
-Every 60 seconds the keeper burns $MINTAGE, then buys back and burns the coins paired to it, with the fees they trade.
+Price your coin in $MINTAGE instead of SOL, and the fees from its trades buy back and burn your coin and $MINTAGE. Every 60 seconds.
 
-CA:
+MiNTVBi59ZcWrs1jLoD4DySFfrkTfnquxYkuTX5Wfzi
 
 usemintage.vercel.app
 
-=== 3. THE LORE (reply to 2) ===
-They print.
+=== 3. WHAT WE SOLVE (reply to 2) ===
+What mintage fixes:
 
-Since 1913 the dollar has lost about 97% of what it buys. The $ sign is said to come from the pillars on a silver coin. Then they printed it.
+Your trades feed SOL and USDC
+→ now they buy back your own coin
 
-Mintage is how many coins were ever struck. Theirs only goes up. Ours only goes down.
+Your coin follows SOL down
+→ now it follows $MINTAGE
 
-=== 4. SIDE BY SIDE (reply to 2) ===
-Priced in SOL or USDC:
-the money behind your coin is printed forever
-your trades give your coin nothing
-your coin follows SOL
+Your fees vanish into a wallet
+→ half of them burn, on chain, every minute
 
-Priced in $MINTAGE:
-its supply only goes down
-your trades buy back and burn your coin
-your coin follows $MINTAGE
-
-=== 5. THE TECH (reply to 2) ===
+=== 4. WHAT WE DO (reply to 2) ===
 Every 60 seconds the keeper:
-1. claims the fees every paired coin owes it, in $MINTAGE
-2. burns half
-3. buys back the coins that traded, by volume share
+1. claims the fees every coin priced in $MINTAGE owes it
+2. burns half, in $MINTAGE
+3. buys the coins that traded, by volume
 4. burns every coin it bought
 
-Nothing traded? It waits. The keeper never sells.
+Nothing traded? It waits. It never sells.
 
-=== 6. WHY IT'S BIGGER (reply to 2) ===
-Most buyback coins only spend their own fees.
+=== 5. WHY IT GROWS (reply to 2) ===
+Every coin priced in $MINTAGE adds fuel.
 
-$MINTAGE spends the fees of every coin paired to it. The more coins pair, the more it burns, and the more it buys back the coins that pay into it.
+More coins, more trades, more fees, more burns. And every buy of any of those coins buys $MINTAGE first.
 
-=== 7. FOR DEVS ===
-Pairing costs you nothing.
+The more the trenches use it, the less of it there is.
 
-You keep your half of every fee, claimable any time. The keeper's half burns $MINTAGE and buys back your coin.
+=== 6. FOR DEVS (reply to 2) ===
+Pricing your coin in $MINTAGE costs you nothing.
 
-Launch on Meteora, priced in $MINTAGE, in one panel: usemintage.vercel.app
+You keep half of every trading fee, claimable any time. The other half buys back and burns your coin.
 
-=== 8. PROOF ===
-Don't trust us. Check the keeper.
+Launch on Meteora in one panel: usemintage.vercel.app
 
-Every claim, burn and buyback is a public transaction from one wallet, and the burned supply is right there on chain.
+=== 7. PROOF (reply to 2) ===
+Don't trust us. Check it.
 
-The receipts page reads it all live.
+The keeper is one public wallet. Every claim, burn and buyback is a transaction you can open. The burned supply is on chain.
+
+The code is open: github.com/dodo1653/mintage
+
+=== 8. THE LORE ===
+They print.
+
+Since 1913 the dollar has lost about 97% of what it buys.
+
+Mintage is how many coins were ever struck. Theirs only goes up.
+
+Ours only goes down.
 
 === 9. ONE LINE ===
 They print. It burns.
