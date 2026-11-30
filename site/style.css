@@ -88,3 +88,4 @@ h1{font:400 clamp(96px,12vw,184px)/.8 var(--serif);color:var(--ink);letter-spaci
 @media (max-width:620px){.top nav .nl[data-open=how],.top nav .nl[data-open=lore],.top nav .nl[data-open=receipts]{display:none}.ca b{display:none}h1{font-size:96px}.panel{padding:16px}.ledger dd{font-size:28px}}
 .plate.coin{margin:14px 0 4px;display:flex;align-items:center;gap:16px}.plate.coin img{width:120px;height:120px;border:0;border-radius:50%}.plate.coin figcaption{margin:0;max-width:240px}
 @media (max-width:620px){.top nav a.nl[href*="github"]{display:none}}
+.more{margin-top:18px;font-size:14px}.more a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
