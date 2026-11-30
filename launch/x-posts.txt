@@ -1,0 +1,71 @@
+SPECIE: X POSTS (working name; rename in one pass). Counted below. Fill the CA in post 2.
+
+=== BIO ===
+They print. It burns. The money our coins are priced in, burned every minute with the fees they trade.
+
+=== 1. THE HOOK ===
+Every coin in the trenches is priced in SOL or a dollar stablecoin.
+
+Every trade we make flows through them, and they give our coins nothing back.
+
+What if the money your coin is priced in bought it back and burned it, every minute?
+
+=== 2. LAUNCH ===
+$SPECIE is live.
+
+Pair your coin to $SPECIE instead of SOL.
+
+Every 60 seconds the keeper burns $SPECIE, then buys back and burns the coins paired to it, with the fees they trade.
+
+CA:
+
+usespecie.vercel.app
+
+=== 3. THE LORE (reply to 2) ===
+They print.
+
+Since 1913 the dollar has lost about 97% of what it buys. The $ sign is said to come from the pillars on a silver coin. Then they printed it.
+
+Specie is the old word for money you can hold. You can't print it. You can only melt it down.
+
+=== 4. SIDE BY SIDE (reply to 2) ===
+Priced in SOL or USDC:
+the money behind your coin is printed forever
+your trades give your coin nothing
+your coin follows SOL
+
+Priced in $SPECIE:
+its supply only goes down
+your trades buy back and burn your coin
+your coin follows $SPECIE
+
+=== 5. THE TECH (reply to 2) ===
+Every 60 seconds the keeper:
+1. claims the fees every paired coin owes it, in $SPECIE
+2. burns half
+3. buys back the coins that traded, by volume share
+4. burns every coin it bought
+
+Nothing traded? It waits. The keeper never sells.
+
+=== 6. WHY IT'S BIGGER (reply to 2) ===
+Most buyback coins only spend their own fees.
+
+$SPECIE spends the fees of every coin paired to it. The more coins pair, the more it burns, and the more it buys back the coins that pay into it.
+
+=== 7. FOR DEVS ===
+Pairing costs you nothing.
+
+You keep your half of every fee, claimable any time. The keeper's half burns $SPECIE and buys back your coin.
+
+Launch on Meteora, priced in $SPECIE, in one panel: usespecie.vercel.app
+
+=== 8. PROOF ===
+Don't trust us. Check the keeper.
+
+Every claim, burn and buyback is a public transaction from one wallet, and the burned supply is right there on chain.
+
+The receipts page reads it all live.
+
+=== 9. ONE LINE ===
+They print. It burns.

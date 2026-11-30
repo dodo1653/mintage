@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>specie · money that only burns</title>
+<meta name="description" content="Pair your coin to $SPECIE instead of SOL. Every minute, the keeper burns $SPECIE and buys back and burns the coins paired to it.">
+<meta property="og:title" content="specie"><meta property="og:description" content="They print. It burns."><meta property="og:image" content="/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2ede2"><link rel="icon" href="/fav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=1">
+</head><body>
+
+<header class="top">
+  <a class="brand" href="/">specie</a>
+  <nav>
+    <button class="nl" data-open="lore">The lore</button>
+    <button class="nl" data-open="receipts">Receipts</button>
+    <button class="nl" data-open="how">How it works</button>
+    <button class="nl" data-open="mine">Your coins<i id="mineN" hidden></i></button>
+    <a class="nl" id="xl" target="_blank" rel="noopener" hidden>X</a>
+    <button class="ca" id="ca" hidden><span>$SPECIE</span><b id="caT"></b></button>
+  </nav>
+</header>
+
+<main class="stage">
+  <section class="intro" id="intro">
+    <div class="copy">
+      <p class="kicker"><img src="/assets/sol.png" alt=""> Solana <span>·</span> Meteora <span>·</span> the reserve of the trenches</p>
+      <h1>specie</h1>
+      <p class="lead">They print. It burns.</p>
+      <p class="sub">Pair your coin to $SPECIE instead of SOL. Every minute, the keeper burns $SPECIE and buys back and burns the coins paired to it, paid for by the fees they trade.</p>
+      <div class="cta"><button class="btn primary" id="start" type="button">Launch a coin</button><button class="btn ghost" data-open="lore" type="button">The lore</button></div>
+    </div>
+    <figure class="plate"><img src="/assets/press.jpg" alt="The coin press, Encyclopédie, 1771"><figcaption>Monnoyage, Balancier. Encyclopédie, pl. 15</figcaption></figure>
+    <dl class="ledger">
+      <div><dt>$SPECIE burned</dt><dd id="fBurn">0</dd></div>
+      <div><dt>Coins paired</dt><dd id="fPairs">0</dd></div>
+      <div><dt>Bought back and burned</dt><dd id="fBack">0 coins</dd></div>
+      <div><dt>Next round</dt><dd id="fNext">every 60 s</dd></div>
+    </dl>
+  </section>
+
+  <section class="panel" id="panel" hidden>
+    <div class="ph"><button class="back" id="back" type="button">← Back</button><span class="crumb">New coin</span></div>
+    <div class="grid">
+      <div class="col">
+        <label class="pic" id="pic"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" id="file" hidden><img id="picImg" alt="" hidden><span id="picTxt">Picture<small>square, png / jpg / gif</small></span></label>
+        <label class="f">Name<input id="name" maxlength="32" placeholder="The coin's name" autocomplete="off"></label>
+        <label class="f">Ticker<input id="sym" maxlength="10" placeholder="TICKER" autocomplete="off" spellcheck="false"></label>
+        <label class="f">Description <small>optional</small><textarea id="desc" rows="2" maxlength="600" placeholder="One line about it"></textarea></label>
+        <details class="links"><summary>Links <small>optional</small></summary><label class="f">X<input id="x" placeholder="x.com/…"></label><label class="f">Website<input id="web" placeholder="https://…"></label><label class="f">Telegram<input id="tg" placeholder="t.me/…"></label></details>
+      </div>
+      <div class="col">
+        <div class="f">Trading fee<div class="seg" id="fee"><button type="button" data-v="1" class="on">1%</button><button type="button" data-v="2">2%</button><button type="button" data-v="3">3%</button><button type="button" data-v="5">5%</button></div><small id="feeNote"></small></div>
+        <div class="f">Priced in<div class="seg"><button type="button" class="on" tabindex="-1">$SPECIE</button></div><small>Buyers pay in SOL: it becomes $SPECIE on the way in, so every buy of your coin buys $SPECIE first. Your coin follows $SPECIE, not SOL.</small></div>
+        <label class="f">Dev buy <small>SOL · optional</small><div class="amt"><input id="buy" type="number" min="0" step="0.01" value="0" inputmode="decimal"><span>SOL</span></div></label>
+        <div class="sum" id="sum"></div>
+        <p class="gate" id="gate">Launches open the moment $SPECIE is live on Meteora.</p>
+        <button class="btn primary wide" id="go" type="button" disabled>Opens when $SPECIE is live</button>
+        <ol class="steps" id="steps"><li data-k="pic">Picture</li><li data-k="quote">SOL → $SPECIE</li><li data-k="launch">Launch on Meteora</li><li data-k="live">Live</li></ol>
+        <p class="msg" id="msg"></p>
+      </div>
+    </div>
+    <div class="done" id="done" hidden></div>
+  </section>
+</main>
+
+<footer class="foot">Coins launch from your own wallet on Meteora's Dynamic Bonding Curve. The keeper, <span id="kAddr"></span>, is the fee claimer named in every coin's config; everything it does is a public transaction. specie never holds your funds. Not legal tender, not a stablecoin, not affiliated with any central bank, Meteora or Jupiter. Engravings: Encyclopédie, Monnoyage plates (1771), public domain.</footer>
+
+<div class="sheet" id="lore" hidden><div class="sheet-in">
+  <button class="x" data-close>×</button>
+  <h2>The lore</h2>
+  <figure class="plate coin"><img src="/assets/coin.jpg" alt="The Spanish silver dollar of 1777, Encyclopédie" loading="lazy"><figcaption>The Spanish dollar, 8 reales, 1777. Encyclopédie, Monnoyage pl. 18</figcaption></figure>
+  <div class="lore">
+    <p><b>They print.</b> Since 1913 the dollar has lost about 97% of what it buys. Between 2020 and 2022 the US money supply grew by about 40%. Every money that can be printed gets printed.</p>
+    <p>In the trenches we price every coin in SOL or in a dollar stablecoin. Neither gives our coins anything back. Every trade we make flows out of our coins and into theirs.</p>
+    <p><b>Specie</b> is the old word for money you can hold: coin, not paper. You can't print it. You can only melt it down.</p>
+    <p>The $ sign is said to come from the two pillars on this coin, the Spanish silver dollar: eight reales of real silver. Then they printed the dollar.</p>
+    <p>$SPECIE is the money our coins are priced in, and it only burns. Every coin paired with it pays a fee in $SPECIE. Every minute the keeper burns half, and spends the rest buying back the coins that traded, and burns those too.</p>
+  </div>
+  <figure class="plate small"><img src="/assets/furnace.jpg" alt="The furnace, Encyclopédie" loading="lazy"><figcaption>Monnoyage, Fourneau pour l'Argent. pl. 5</figcaption></figure>
+  <table class="vs"><thead><tr><th></th><th>Priced in SOL or USDC</th><th>Priced in $SPECIE</th></tr></thead><tbody>
+    <tr><td>The money behind your coin</td><td>printed or emitted, forever</td><td>supply only goes down</td></tr>
+    <tr><td>Your coin's trades</td><td>give your coin nothing back</td><td>buy back and burn your coin, every minute</td></tr>
+    <tr><td>Your coin follows</td><td>SOL</td><td>$SPECIE</td></tr>
+    <tr><td>Proof</td><td>trust us</td><td>every burn is a public transaction</td></tr>
+  </tbody></table>
+</div></div>
+
+<div class="sheet" id="receipts" hidden><div class="sheet-in">
+  <button class="x" data-close>×</button>
+  <h2>Receipts</h2>
+  <p class="sheet-sub" id="recSum">Everything the keeper has done, straight from the chain.</p>
+  <div id="recList"></div>
+</div></div>
+
+<div class="sheet" id="how" hidden><div class="sheet-in">
+  <button class="x" data-close>×</button>
+  <h2>How it works</h2>
+  <ol class="how">
+    <li><b>Coins launch priced in $SPECIE.</b><span>On Meteora's bonding curve, from the creator's own wallet. A fee of 1, 2, 3 or 5% is taken on every trade, in $SPECIE.</span></li>
+    <li><b>The fee splits.</b><span>Meteora keeps a fifth. Half the rest goes to the coin's creator. The other half goes to the keeper: it is named as the fee claimer in every coin's config.</span></li>
+    <li><b>Every 60 seconds, the keeper claims.</b><span>What every paired coin owes it, in $SPECIE. And $SPECIE's own trading fees in SOL: 20% stays for gas, 80% buys $SPECIE.</span></li>
+    <li><b>Half is burned.</b><span>Half of all the $SPECIE that came in that round is burned in the same round.</span></li>
+    <li><b>The rest buys back the coins that traded.</b><span>Each coin gets its share of that round's volume, and every coin bought is burned.</span></li>
+    <li><b>Nothing traded? It waits.</b><span>The $SPECIE waits as the pot for the next round. The keeper never sells $SPECIE.</span></li>
+  </ol>
+  <dl class="facts2"><div><dt>Launchpad</dt><dd>Meteora Dynamic Bonding Curve</dd></div><div><dt>Priced in</dt><dd>$SPECIE</dd></div><div><dt>Creator</dt><dd>40% of the fee</dd></div><div><dt>The keeper</dt><dd>40% of the fee, burned or spent on buybacks</dd></div><div><dt>Graduation</dt><dd>anyone can press Graduate on a full curve</dd></div><div><dt>Custody</dt><dd>none</dd></div></dl>
+</div></div>
+
+<div class="sheet" id="mine" hidden><div class="sheet-in">
+  <button class="x" data-close>×</button>
+  <h2>Your coins</h2>
+  <p class="sheet-sub">Coins launched from this browser. Their fees are claimable by the wallet that launched them.</p>
+  <div id="mineList"></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script src="/config.js?v=1"></script>
+<script src="/assets/pairpad.js?v=1"></script>
+<script src="/app.js?v=1"></script>
+</body></html>

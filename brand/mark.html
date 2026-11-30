@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><title>specie marks</title>
+<!-- ?mode=avatar (1000) | banner (1500x500) | og (1200x630) | fav (64). Art: Encyclopédie, Monnoyage pl. 18 fig. 6 (the Spanish 8-reales dollar, 1777) and pl. 15 (the press). CC0 -->
+<style>
+@font-face{font-family:IS;src:url(InstrumentSerif-400.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--paper:#f2ede2;--ink:#15130f;--red:#b5321e}
+body{background:var(--paper);overflow:hidden;position:relative}
+.coin{position:absolute;border-radius:50%;background:url(fig6.png) no-repeat;mix-blend-mode:multiply;filter:contrast(1.12) brightness(1.02)}
+.press{position:absolute;background:url(press.jpg) center/cover no-repeat;mix-blend-mode:multiply;filter:contrast(1.05) saturate(.7)}
+.word{position:absolute;font:400 1px IS,serif;color:var(--ink);letter-spacing:-.03em;line-height:.8}
+.line{position:absolute;font:400 1px IS,serif;color:var(--ink)}
+.rule{position:absolute;height:2px;background:var(--ink)}
+.grain{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#15130f14 100%)}
+</style></head><body>
+<script>
+const m = new URLSearchParams(location.search).get('mode') || 'avatar'
+const S = { avatar: [1000, 1000], banner: [1500, 500], og: [1200, 630], fav: [64, 64] }[m]
+document.body.style.width = S[0] + 'px'; document.body.style.height = S[1] + 'px'
+const add = (cls, css, html = '') => { const d = document.createElement('div'); d.className = cls; Object.assign(d.style, css); d.innerHTML = html; document.body.appendChild(d); return d }
+// the coin: fig6.png is 800 px, the coin's centre at (400, 412), radius 330 (a margin of paper round the rim)
+const coin = (cx, cy, r) => { const k = r / 330; add('coin', { left: cx - r + 'px', top: cy - r + 'px', width: 2 * r + 'px', height: 2 * r + 'px', backgroundSize: 800 * k + 'px', backgroundPosition: (r - 400 * k) + 'px ' + (r - 412 * k) + 'px' }) }
+if (m === 'avatar') { coin(500, 500, 430) }
+if (m === 'fav') { add('word', { left: '50%', top: '50%', transform: 'translate(-50%,-56%)', fontSize: '64px' }, 's') }
+if (m === 'banner') {
+  add('press', { right: '0', top: '0', width: '760px', height: '500px', backgroundPosition: 'center 40%' })
+  add('word', { left: '80px', top: '120px', fontSize: '190px' }, 'specie')
+  add('line', { left: '84px', top: '330px', fontSize: '46px' }, 'They print. It burns.')
+}
+if (m === 'og') {
+  add('press', { right: '0', top: '0', width: '600px', height: '630px', backgroundPosition: 'center 45%' })
+  add('word', { left: '70px', top: '170px', fontSize: '170px' }, 'specie')
+  add('line', { left: '74px', top: '360px', fontSize: '44px' }, 'They print. It burns.')
+  add('line', { left: '76px', top: '500px', width: '440px', fontSize: '21px', lineHeight: '1.35', fontFamily: 'Inter,Arial', color: '#6e675a' }, 'Coins priced in $SPECIE, bought back and burned every minute.')
+}
+add('grain', {})
+document.fonts.ready.then(() => (window.READY = true))
+</script></body></html>

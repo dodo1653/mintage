@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.env*
+keeper/keeper-key.json
+keeper/state.json
+keeper/receipts.jsonl
+*.mp4
+brand/src/
